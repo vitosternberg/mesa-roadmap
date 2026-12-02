@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es-CL"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Roadmap · Mesa Chile</title>
+<style>
+:root{--ink:#0f1c2b;--muted:#5b6b7c;--line:#d7e0ea;--bg:#f4f7fb;--card:#fff;
+--hecho:#178a5a;--curso:#b7791f;--sig:#2563eb;--plan:#64748b;--expl:#7c3aed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header.bar{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+padding:10px 18px;border-bottom:1px solid var(--line);background:#fff;font-size:13.5px}
+header.bar strong{font-size:14px}
+header.bar a{color:var(--sig);text-decoration:none}
+header.bar a:hover{text-decoration:underline}
+header.bar .sp{flex:1}
+main{max-width:1080px;margin:0 auto;padding:26px 18px 70px}
+h1{font-size:25px;letter-spacing:-.4px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:74ch}
+h2{font-size:17px;margin:34px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2 .num{display:inline-block;min-width:22px;margin-right:8px;color:var(--sig);font-weight:700}
+.note{background:#eef4ff;border:1px solid #c9dbfb;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 16px}
+.note code{background:#dde8fb;padding:1px 5px;border-radius:5px}
+.flash{border-radius:10px;padding:10px 12px;font-size:13.5px;margin:0 0 16px}
+.flash.ok{background:#e8f7f0;border:1px solid #b7e3cd}
+.flash.err{background:#fdecec;border:1px solid #f6c2c2}
+.flash ul{margin:6px 0 0 18px;padding:0}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(228px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--plan);
+border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.card.H{--c:var(--hecho)}.card.C{--c:var(--curso)}.card.S{--c:var(--sig)}
+.card.P{--c:var(--plan)}.card.E{--c:var(--expl)}
+.card{border-left-color:var(--c,var(--plan))}
+.card h3{margin:0;font-size:14.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card h3 b{color:var(--c,var(--plan))}
+.card .foco{font-size:13px;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11.5px;background:#eef2f7;border:1px solid var(--line);border-radius:20px;padding:1px 8px;color:var(--muted)}
+.pill{font-size:11.5px;border-radius:20px;padding:1px 8px;background:#eef2f7;border:1px solid var(--line);color:var(--muted)}
+.pill.ok{background:#e6f5ee;border-color:#b7e3cd;color:#0f6b46}
+.pill.curso{background:#fdf3e2;border-color:#f0d9a8;color:#8a5a0d}
+.pill.sig{background:#e9effd;border-color:#c4d4fb;color:#1d4ed8}
+.pill.expl{background:#f1eafe;border-color:#dccbfb;color:#6d28d9}
+.pill.fuera,.pill.desc{background:#f1f5f9;border-color:#dbe3ec;color:#64748b}
+form.inline{display:flex;gap:6px;align-items:center;margin:0}
+select,input[type=text],input[type=search],textarea{font:inherit;font-size:13.5px;color:var(--ink);
+background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+select{padding-right:4px}
+button{font:inherit;font-size:13px;font-weight:600;color:#fff;background:var(--sig);border:0;
+border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button.ghost{background:#fff;color:var(--sig);border:1px solid #c4d4fb}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+border-radius:12px;overflow:hidden;font-size:13.5px}
+th,td{padding:7px 10px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+th{background:#eef3f9;font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border-bottom:0}
+td code,th code{font-size:12.5px;background:#eef2f7;padding:1px 5px;border-radius:5px}
+td.cap{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+td.id{white-space:nowrap;font-weight:600}
+.sin{color:#b45309;font-size:12.5px}
+.group{margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.group h3{margin:0 0 10px;font-size:14px}
+.group .foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.group .foot form{display:flex;gap:6px;align-items:center;margin:0}
+.grid2{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.panel h3{margin:0 0 10px;font-size:14.5px}
+.field{display:flex;flex-direction:column;gap:4px;margin:0 0 10px}
+.field label{font-size:12.5px;color:var(--muted)}
+.field .hint{font-size:12px;color:#8794a3}
+.panel .actions{display:flex;gap:10px;align-items:center;margin-top:4px}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer code{background:#eef2f7;padding:1px 5px;border-radius:5px}
+</style></head><body>
+<header class="bar"><strong>Roadmap · Mesa Chile</strong>
+<span>8 hitos · 36 requerimientos · 34 sin cerrar</span><span class="sp"></span>
+<span>generado 02-dic-2026</span></header>
+<main>
+<h1>Roadmap de producto</h1>
+<p class="lead">Vista de solo lectura de los hitos y los requerimientos. Corresponde a
+<code>MESA-ROADMAP.md</code> y <code>MESA-BACKLOG.md</code>: se edita en local con
+<code>backlog_editor.py</code> y se valida con <code>backlog_docs.py</code>.</p>
+<section>
+<h2><span class="num">1</span>Hitos</h2>
+<div class="cards">
+  <div class="card H">
+    <h3><b>H0</b>
+      <span class="pill ok">Hecho</span></h3>
+    <p class="foco">Base verificada del salón y mockup 1.1.2 aprobado</p>
+    <p class="rqs"><span class="chip">RQ-001</span><span class="chip">RQ-002</span><span class="chip">RQ-201</span><span class="chip">RQ-206</span></p>
+  </div>
+  <div class="card S">
+    <h3><b>H1</b>
+      <span class="pill sig">Siguiente</span></h3>
+    <p class="foco">Cierre documental: especificación, trazabilidad y validación</p>
+    <p class="rqs"><span class="chip">RQ-003</span><span class="chip">RQ-101</span><span class="chip">RQ-105</span></p>
+  </div>
+  <div class="card C">
+    <h3><b>H2</b>
+      <span class="pill curso">En curso</span></h3>
+    <p class="foco">Sección «Operaciones» del MVP: cocina y barra en vivo</p>
+    <p class="rqs"><span class="chip">RQ-301</span><span class="chip">RQ-306</span></p>
+  </div>
+  <div class="card P">
+    <h3><b>H3</b>
+      <span class="pill plan">Planeado</span></h3>
+    <p class="foco">Identidad y sectores de mesa</p>
+    <p class="rqs"><span class="chip">RQ-208</span><span class="chip">RQ-209</span><span class="chip">RQ-211</span><span class="chip">RQ-217</span></p>
+  </div>
+  <div class="card P">
+    <h3><b>H4</b>
+      <span class="pill plan">Planeado</span></h3>
+    <p class="foco">Salón conforme al mockup y alta de mesa real</p>
+    <p class="rqs"><span class="chip">RQ-207</span><span class="chip">RQ-210</span><span class="chip">RQ-216</span><span class="chip">RQ-218</span></p>
+  </div>
+  <div class="card P">
+    <h3><b>H5</b>
+      <span class="pill plan">Planeado</span></h3>
+    <p class="foco">Operaciones de salón: estados, unir/dividir/mover</p>
+    <p class="rqs"><span class="chip">RQ-212</span><span class="chip">RQ-213</span><span class="chip">RQ-215</span></p>
+  </div>
+  <div class="card E">
+    <h3><b>H6</b>
+      <span class="pill expl">Exploratorio</span></h3>
+    <p class="foco">Plano editable con posiciones</p>
+    <p class="rqs"><span class="chip">RQ-214</span></p>
+  </div>
+  <div class="card P">
+    <h3><b>H7</b>
+      <span class="pill plan">Planeado</span></h3>
+    <p class="foco">Piloto con local y publicación Chile</p>
+    <p class="rqs"><span class="chip">RQ-104</span></p>
+  </div>
+</div>
+</section>
+<section>
+<h2><span class="num">2</span>Requerimientos</h2>
+<div class="group">
+  <h3>Cap. 1.1 · Desarrollo de mockup — En curso (1 de 2 con prueba)</h3>
+  <table>
+    <thead><tr><th>Cap.</th><th>ID</th><th>Requerimiento</th><th>Estado</th></tr></thead>
+    <tbody>
+<tr><td class="cap">1.1.1</td><td class="id">RQ-001</td><td>Mockup de cocina y barra</td><td><span class="pill ok">Hecho</span></td></tr>
+<tr><td class="cap">1.1.2</td><td class="id">RQ-002</td><td>Mockup de gestión de mesas</td><td><span class="pill ok">Hecho</span></td></tr>
+<tr><td class="cap">1.1.3</td><td class="id">RQ-003</td><td>Prueba de estructura del mockup de cocina/barra</td><td><span class="pill plan">Pendiente</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="group">
+  <h3>Cap. 1.2 · Especificación y trazabilidad — En curso</h3>
+  <table>
+    <thead><tr><th>Cap.</th><th>ID</th><th>Requerimiento</th><th>Estado</th></tr></thead>
+    <tbody>
+<tr><td class="cap">1.2.1</td><td class="id">RQ-101</td><td>Matriz requerimiento → pantalla → endpoint → tabla → prueba</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">1.2.2</td><td class="id">RQ-102</td><td>Criterios de aceptación y Definición de Terminado por ítem</td><td><span class="pill curso">En curso</span></td></tr>
+<tr><td class="cap">1.2.3</td><td class="id">RQ-103</td><td>Registro de decisiones y de no-alcance explícito</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">1.2.4</td><td class="id">RQ-104</td><td>Guion de validación con el local piloto (datos sintéticos)</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">1.2.5</td><td class="id">RQ-105</td><td>Control de cambios y versionado del backlog</td><td><span class="pill plan">Pendiente</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="group">
+  <h3>2.1.1.a · Implementado — Hecho</h3>
+  <table>
+    <thead><tr><th>Cap.</th><th>ID</th><th>Requerimiento</th><th>Estado</th></tr></thead>
+    <tbody>
+<tr><td class="cap">2.1.1.1</td><td class="id">RQ-201</td><td>Cantidad de mesas por local, 1 a 500, con versión optimista</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.2</td><td class="id">RQ-202</td><td>Reducción bloqueada si una mesa fuera del rango está abierta o pagada; sin cambios parciales</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.3</td><td class="id">RQ-203</td><td>Historial conservado: filas de dining_tables e ids de pedidos sobreviven a la reducción y al reinicio</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.4</td><td class="id">RQ-204</td><td>Aislamiento del layout por local y persistencia tras reinicio del proceso</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.5</td><td class="id">RQ-205</td><td>Solo administrador configura mesas; otros roles reciben 403 en el servidor</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.6</td><td class="id">RQ-206</td><td>Navegación entre mesas acotada (100 entradas, 5 recientes), aislada por local y usuario, con respaldo en memoria si el almacenamiento falla</td><td><span class="pill plan">—</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="group">
+  <h3>2.1.1.b · Pendiente</h3>
+  <table>
+    <thead><tr><th>Cap.</th><th>ID</th><th>Requerimiento</th><th>Estado</th></tr></thead>
+    <tbody>
+<tr><td class="cap">2.1.1.7</td><td class="id">RQ-207</td><td>Vista de salón en grilla con contadores «disponibles / ocupadas», conforme al mockup 1.1.2</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.1.8</td><td class="id">RQ-208</td><td>Etiqueta visible por mesa («Terraza 3», «Barra 1») sin renumerar el id</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.1.9</td><td class="id">RQ-209</td><td>Sector o zona por mesa, con filtro en el salón</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.10</td><td class="id">RQ-210</td><td>Alta de una mesa individual desde el salón (el «+» real)</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.1.11</td><td class="id">RQ-211</td><td>Capacidad de comensales por mesa</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.12</td><td class="id">RQ-212</td><td>Estados ampliados: reservada, por cobrar, en limpieza</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.13</td><td class="id">RQ-213</td><td>Unir, dividir y mover pedidos entre mesas</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.1.14</td><td class="id">RQ-214</td><td>Plano editable con posición, tamaño y forma de cada mesa</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.15</td><td class="id">RQ-215</td><td>Reordenar o renumerar mesas conservando histórico</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.16</td><td class="id">RQ-216</td><td>Permiso «editar salón» separado del rol administrador</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.1.1.17</td><td class="id">RQ-217</td><td>Auditoría completa de cambios de salón (quién, antes/después, motivo)</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.1.18</td><td class="id">RQ-218</td><td>Accesibilidad, teclado y uso en móvil de la vista de salón</td><td><span class="pill plan">—</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="group">
+  <h3>2.1.2 · Sección «Operaciones» — En curso</h3>
+  <table>
+    <thead><tr><th>Cap.</th><th>ID</th><th>Requerimiento</th><th>Estado</th></tr></thead>
+    <tbody>
+<tr><td class="cap">2.1.2.1</td><td class="id">RQ-301</td><td>Vista operations propia: pestaña, sección y política de acceso por rol</td><td><span class="pill curso">En curso</span></td></tr>
+<tr><td class="cap">2.1.2.2</td><td class="id">RQ-302</td><td>GET /api/operations-board: lectura por local de comandas vivas con estado y unidades pendientes</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.2.3</td><td class="id">RQ-303</td><td>Estación por producto (cocina o barra) con migración aditiva y valor inicial explícito</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.2.4</td><td class="id">RQ-304</td><td>Avance por estación en tabla append-only, auditado, sin editar la comanda</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.2.5</td><td class="id">RQ-305</td><td>Antigüedad por comanda y alerta visual; sin notificaciones externas</td><td><span class="pill plan">Pendiente</span></td></tr>
+<tr><td class="cap">2.1.2.6</td><td class="id">RQ-306</td><td>Envío incierto visible solo para administrador, con la revisión ya existente</td><td><span class="pill plan">Pendiente</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="group">
+  <h3>Cap. 2.2 · Fuera de alcance de esta versión</h3>
+  <table>
+    <thead><tr><th>Cap.</th><th>ID</th><th>Requerimiento</th><th>Estado</th></tr></thead>
+    <tbody>
+<tr><td class="cap">2.2.1</td><td class="id">RQ-250</td><td>—</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.2.2</td><td class="id">RQ-251</td><td>—</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.2.3</td><td class="id">RQ-252</td><td>—</td><td><span class="pill plan">—</span></td></tr>
+<tr><td class="cap">2.2.4</td><td class="id">RQ-253</td><td>—</td><td><span class="pill plan">—</span></td></tr>
+    </tbody>
+  </table>
+</div>
+</section>
+</main></body></html>
